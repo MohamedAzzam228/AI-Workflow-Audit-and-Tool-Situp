@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Workflow Audit and Tool Setup</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #fbfcfd;
+        }
+        .task-list {
+            margin-left: 20px;
+        }
+        .task-list li {
+            margin-bottom: 10px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .bg-just-me { background-color: #e74c3c; }
+        .bg-delegate { background-color: #f39c12; }
+        .bg-collaborate { background-color: #9b59b6; }
+        .bg-automate { background-color: #2ecc71; }
+        
+        @media print {
+            body { padding: 0; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            h2 { page-break-before: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>AI Workflow Audit</h1>
+
+    <h2>Part 1: Task Classification Table</h2>
+    <p>Below is a list of 15 recurring tasks tailored for a Backend/AI Software Engineer Intern, classified according to the AI integration strategy.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Task Description</th>
+                <th>AI Classification</th>
+                <th>Rationale</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Designing high-level system architecture for new backend features</strong></td>
+                <td><span class="badge bg-just-me">Just me</span></td>
+                <td>Requires deep understanding of specific business requirements, team alignment, and human judgment that AI lacks.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Reviewing pull requests (PRs) from peers</strong></td>
+                <td><span class="badge bg-just-me">Just me</span></td>
+                <td>Requires understanding of team coding standards, overall project context, and spotting subtle logic issues.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Reading and synthesizing research papers on new AI models</strong></td>
+                <td><span class="badge bg-just-me">Just me</span></td>
+                <td>Requires personal comprehension and synthesis to truly build my internal knowledge base.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Writing core, sensitive business logic for APIs</strong></td>
+                <td><span class="badge bg-just-me">Just me</span></td>
+                <td>The logic is often highly custom to the company's proprietary workflow and too risky to rely on AI for.</td>
+            </tr>
+            <tr>
+                <td><strong>5. Writing unit tests for existing Python/Node.js backend functions</strong></td>
+                <td><span class="badge bg-delegate">Delegate with review</span></td>
+                <td>AI is excellent at generating comprehensive test cases and mocks, but I must review them for edge-case accuracy.</td>
+            </tr>
+            <tr>
+                <td><strong>6. Refactoring messy legacy code to improve readability</strong></td>
+                <td><span class="badge bg-delegate">Delegate with review</span></td>
+                <td>AI can quickly suggest cleaner, more modern syntax, but I must verify that the underlying logic remains intact.</td>
+            </tr>
+            <tr>
+                <td><strong>7. Writing technical documentation for API endpoints (e.g., Swagger)</strong></td>
+                <td><span class="badge bg-delegate">Delegate with review</span></td>
+                <td>AI can draft complete documentation directly from my code, but it requires a quick read-through to ensure business context is correct.</td>
+            </tr>
+            <tr>
+                <td><strong>8. Creating SQL database schema migrations</strong></td>
+                <td><span class="badge bg-delegate">Delegate with review</span></td>
+                <td>AI can write the raw SQL efficiently, but I need to ensure it perfectly matches our ORM models and constraints.</td>
+            </tr>
+            <tr>
+                <td><strong>9. Translating scripts between languages (e.g., Python to Node.js)</strong></td>
+                <td><span class="badge bg-delegate">Delegate with review</span></td>
+                <td>AI handles syntax translation very well, but library-specific nuances need manual checking.</td>
+            </tr>
+            <tr>
+                <td><strong>10. Debugging complex runtime errors or logic bugs in the backend</strong></td>
+                <td><span class="badge bg-collaborate">Collaborate with AI</span></td>
+                <td>By feeding error logs and symptoms to AI, we can bounce ideas back and forth to pinpoint the root cause faster.</td>
+            </tr>
+            <tr>
+                <td><strong>11. Brainstorming edge cases for machine learning model inputs</strong></td>
+                <td><span class="badge bg-collaborate">Collaborate with AI</span></td>
+                <td>AI serves as a great sounding board to suggest rare scenarios or data anomalies I might have missed during feature engineering.</td>
+            </tr>
+            <tr>
+                <td><strong>12. Optimizing slow SQL database queries</strong></td>
+                <td><span class="badge bg-collaborate">Collaborate with AI</span></td>
+                <td>I can provide the query execution plan, and the AI suggests indexing strategies or query rewrites, which we iterate on together.</td>
+            </tr>
+            <tr>
+                <td><strong>13. Generating boilerplate code for a new FastAPI or Express service</strong></td>
+                <td><span class="badge bg-automate">Fully automate</span></td>
+                <td>This is a highly standardized, repetitive task with predictable outputs that requires zero creative input.</td>
+            </tr>
+            <tr>
+                <td><strong>14. Formatting raw JSON responses to match strict frontend API contracts</strong></td>
+                <td><span class="badge bg-automate">Fully automate</span></td>
+                <td>Can be completely handled by a simple AI pipeline or script to ensure data matches the expected structure.</td>
+            </tr>
+            <tr>
+                <td><strong>15. Setting up basic CI/CD pipeline YAML files (e.g., GitHub Actions)</strong></td>
+                <td><span class="badge bg-automate">Fully automate</span></td>
+                <td>AI can generate standard, working CI/CD templates based on the language stack without any need for human intervention.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 40px 0;">
+
+    <h2>Part 2: Three Target Tasks & Success Definitions</h2>
+    <p>These are the three tasks selected for reuse in future assignments (FL-02 through FL-04), along with a measurable "done well" definition.</p>
+
+    <h3>Target Task 1: Writing unit tests for existing backend functions</h3>
+    <ul class="task-list">
+        <li><strong>"Done well" means:</strong> A complete test suite is generated that achieves 90%+ code coverage, includes both positive and negative edge cases, and passes locally with zero to minimal human syntax edits required.</li>
+    </ul>
+
+    <h3>Target Task 2: Debugging complex runtime errors or logic bugs</h3>
+    <ul class="task-list">
+        <li><strong>"Done well" means:</strong> The root cause of the bug is correctly identified within 15 minutes of collaborating with the AI, and a working, tested code fix is proposed that resolves the issue without introducing regressions.</li>
+    </ul>
+
+    <h3>Target Task 3: Writing technical documentation for API endpoints</h3>
+    <ul class="task-list">
+        <li><strong>"Done well" means:</strong> Comprehensive OpenAPI/Swagger documentation is generated that accurately reflects the code's request/response structures, includes working examples, and is ready to be published with less than 5 minutes of manual editing.</li>
+    </ul>
+
+</body>
+</html>
